@@ -103,7 +103,7 @@ export function useDictionary<T>(terms: [string, T | Translator<T>][] | Record<s
         }
 
         if (term !== undefined) {
-            return term as T;
+            return term;
         }
 
         if (fallback !== undefined) {

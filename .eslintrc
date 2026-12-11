@@ -5,7 +5,6 @@
   "ignorePatterns": ["node_modules", "dist"],
   "parserOptions": {
     "project": "./tsconfig.json",
-    "tsconfigRootDir": ".",
     "sourceType": "module"
   },
   "rules": {
