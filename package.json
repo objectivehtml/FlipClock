@@ -43,7 +43,7 @@
   },
   "scripts": {
     "dev": "vite serve dev",
-    "build": "vite build",
+    "build": "vite build && vite build --mode umd",
     "postbuild": "pnpm tsup && pnpm extract-types && pnpm docs:build",
     "tsup": "tsup --dts-only",
     "test": "vitest",
@@ -65,9 +65,9 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "date-fns": "^4.1.0",
-    "goober": "^2.1.16",
-    "solid-js": "^1.9.9"
+    "date-fns": "^4.4.0",
+    "goober": "^2.2.0",
+    "solid-js": "^1.9.20"
   },
   "devDependencies": {
     "@changesets/changelog-github": "^0.5.1",

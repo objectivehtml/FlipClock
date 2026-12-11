@@ -111,6 +111,15 @@ export default defineConfig({
             pattern: 'https://github.com/objectivehtml/FlipClock/edit/master/docs/:path'
         }
     },
+    vite: {
+        // The ES build leaves solid-js, goober and date-fns external. Bundle them
+        // for SSR and resolve solid-js to its browser build, since the docs demos
+        // call client-only APIs (the server build of solid-js throws on them).
+        ssr: {
+            noExternal: ['flipclock', 'solid-js', 'goober', 'date-fns'],
+            resolve: { conditions: ['browser'] }
+        }
+    },
     markdown: {
         config(md) {
             md.disable('snippet');
