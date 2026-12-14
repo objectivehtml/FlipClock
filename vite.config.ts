@@ -2,11 +2,11 @@ import { existsSync } from 'fs';
 import { mkdir, writeFile } from 'fs/promises';
 import { extractCss } from 'goober';
 import { resolve } from 'path';
-import { defineConfig, type PluginOption } from 'vite';
+import { defineConfig, type ConfigEnv, type PluginOption } from 'vite';
 import solid from 'vite-plugin-solid';
 import { css, type UseCss } from './src';
 
-export default ({ command, mode }: any) => defineConfig({
+export default ({ command, mode }: ConfigEnv) => defineConfig({
     plugins: [
         solid(),
         writeCss({
