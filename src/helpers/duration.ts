@@ -48,8 +48,8 @@ export function getFilteredDuration<T extends keyof Duration>(
     return keys
         .sort((a, b) => Object.keys(unitConverters).indexOf(a as string) - Object.keys(unitConverters).indexOf(b as string))
         .reduce((carry, key) => {
-            const converter = unitConverters[key as keyof typeof unitConverters];
-            const adder = unitAdders[key as keyof typeof unitAdders];
+            const converter = unitConverters[key];
+            const adder = unitAdders[key];
             const value = converter(carry.end, carry.start);
 
             return {

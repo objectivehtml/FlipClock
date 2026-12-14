@@ -9,6 +9,9 @@ import { theme } from "../../src/themes/flipclock";
 describe('ElapsedTime', () => {
     beforeEach(() => {
         vi.useFakeTimers();
+        // Pin the clock. `nextTick` advances to frame boundaries, so an unpinned
+        // start time makes the elapsed seconds depend on the real millisecond.
+        vi.setSystemTime(new Date(2024, 0, 1, 12, 0, 0, 0));
     });
 
     afterEach(() => {

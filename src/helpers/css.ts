@@ -32,7 +32,7 @@ export function mergeCss<TSource extends CSSProperties, TTarget extends CSSPrope
         const sourceVal = source[key];
 
         if (isPlainObject(sourceVal) && isPlainObject(targetVal)) {
-            source[key] = mergeCss(sourceVal, targetVal) as TSource[typeof key];
+            source[key] = mergeCss(sourceVal, targetVal);
         } else if (isPlainObject(targetVal)) {
             source[key] = mergeCss({}, targetVal) as TSource[typeof key];
         } else {
